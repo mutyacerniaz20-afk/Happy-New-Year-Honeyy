@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24060f">
+<title>A Little Something for You</title>
+<style>
+:root{--wine:#6e1730;--deep:#24060f;--blush:#f2c4c9;--cream:#fbf3e6;--gold:#d8a08c;--ink:#4a1a26;
+--script:"Snell Roundhand","Savoye LET","Segoe Script","Dancing Script",cursive;
+--serif:"Cormorant Garamond","Hoefler Text","Baskerville",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--deep);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:var(--serif);color:var(--cream);min-height:100vh;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1;
+background:radial-gradient(circle at 15% 20%,rgba(242,196,201,.16),transparent 35%),radial-gradient(circle at 85% 75%,rgba(216,160,140,.18),transparent 40%),linear-gradient(170deg,#12030c,#2c0713 55%,#4a0f22)}
+#sky i{position:absolute;border-radius:50%;background:var(--cream);box-shadow:0 0 6px 1px var(--blush);animation:twinkle 3s ease-in-out infinite alternate}
+#sky b{position:absolute;bottom:-40px;font-weight:400;color:var(--blush);opacity:0;animation:rise linear infinite}
+@keyframes twinkle{from{opacity:.15}to{opacity:.95}}
+@keyframes rise{10%{opacity:.35}80%{opacity:.2}100%{transform:translate(30px,-115vh) rotate(20deg);opacity:0}}
+main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+padding:calc(32px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+h1{text-wrap:balance;font-family:var(--script);font-weight:400;font-size:clamp(2rem,8.5vw,3.2rem);line-height:1.25;color:var(--blush);text-shadow:0 0 22px rgba(242,196,201,.45)}
+.hint{margin:10px 0 0;font-style:italic;font-size:1.15rem;opacity:.85}
+.env{position:relative;width:min(88vw,400px);aspect-ratio:3/2;margin:112px 0 40px;border:0;background:none;cursor:pointer;display:block;-webkit-appearance:none;appearance:none;filter:drop-shadow(0 22px 28px rgba(0,0,0,.55));animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.env span{position:absolute;display:block}
+.back{inset:0;border-radius:8px;background:#43091b}
+.peek{left:7%;right:7%;top:8%;height:84%;background:var(--cream);border-radius:5px;z-index:1;transition:transform 1s ease .75s;color:var(--wine);font:2rem var(--script);padding-top:14px}
+.front{inset:0;z-index:2;border-radius:8px;overflow:hidden}
+.front span{inset:0}
+.left{background:linear-gradient(90deg,#681429,#7d1d38);clip-path:polygon(0 0,52% 55%,0 100%)}
+.right{background:linear-gradient(270deg,#681429,#7d1d38);clip-path:polygon(100% 0,48% 55%,100% 100%)}
+.bottom{background:linear-gradient(0deg,#64112a,#8a2441);clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.flap{left:0;right:0;top:0;height:60%;z-index:3;transform-origin:top;transition:transform .8s ease .25s,z-index 0s linear .65s}
+.flap span{inset:0;background:linear-gradient(180deg,#8f2845,#741a34);clip-path:polygon(0 0,100% 0,54% 96%,50% 100%,46% 96%)}
+.seal{left:50%;top:60%;width:23%;aspect-ratio:1;z-index:4;margin:-11.5% 0 0 -11.5%;border-radius:48% 52% 50% 46%/52% 47% 53% 48%;
+background:radial-gradient(circle at 35% 30%,#f3cbb9,#c98573 45%,#8e4a42);box-shadow:0 4px 10px rgba(0,0,0,.45),inset 0 0 0 5px rgba(120,50,45,.3);transition:opacity .4s,transform .4s}
+.seal svg{width:56%;margin:23% auto 0;display:block;fill:#7a2a35;filter:drop-shadow(0 1px 0 #f6d5c5)}
+.open{animation:none}
+.open .flap{transform:perspective(900px) rotateX(180deg);z-index:0}
+.open .seal{opacity:0;transform:scale(1.35)}
+.open .peek{transform:translateY(-46%)}
+.btn{font:600 1.1rem var(--serif);color:var(--deep);background:linear-gradient(120deg,#f4d3c2,var(--gold),#f4d3c2);border:0;border-radius:40px;padding:14px 34px;min-height:48px;cursor:pointer;box-shadow:0 0 24px rgba(216,160,140,.4)}
+button:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+article{width:100%;max-width:580px;background:radial-gradient(circle at 50% 0,#fffaf1,var(--cream) 70%,#f5e3d3);color:var(--ink);border-radius:6px;padding:44px 28px;position:relative;text-align:left;box-shadow:0 0 60px rgba(242,196,201,.3),0 24px 50px rgba(0,0,0,.5);margin-bottom:28px}
+article::before{content:"";position:absolute;inset:11px;border:1px solid var(--gold);outline:1px solid rgba(216,160,140,.45);outline-offset:3px;pointer-events:none}
+article>*{position:relative;font-size:1.2rem;line-height:1.7;margin-bottom:1.15em}
+blockquote{text-align:center;font-style:italic;color:var(--wine);padding-bottom:1.2em;border-bottom:1px solid var(--gold)}
+blockquote cite{display:block;margin-top:8px;font-style:normal;font-size:1rem}
+article h2{font:400 clamp(1.8rem,7.5vw,2.4rem)/1.35 var(--script);color:var(--wine);text-align:center}
+article .sign{font:400 1.75rem/1.5 var(--script);color:var(--wine);text-align:right;margin:1.6em 0 0}
+.show article{animation:unfold 1.1s ease both}
+.show article>*{animation:appear .9s ease both;animation-delay:calc(var(--n)*.22s + .5s)}
+@keyframes unfold{from{opacity:0;transform:translateY(50px) scale(.94)}}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}}
+/* If scripts are blocked (some phone file previews), show the letter itself */
+html:not(.js) #scene,html:not(.js) #replay,html:not(.js) #more{display:none}
+html:not(.js) #letter{display:flex!important}
+#letter{flex-direction:column;align-items:center;width:100%;display:flex}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true" style="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9"></canvas>
+<main>
+<section id="scene">
+  <h1>A Little Something for You</h1>
+  <p class="hint">Tap to open your letter</p>
+  <button type="button" class="env" id="env" aria-label="Open your letter">
+    <span class="back"></span>
+    <span class="peek">For you ♡</span>
+    <span class="front"><span class="left"></span><span class="right"></span><span class="bottom"></span></span>
+    <span class="flap"><span></span></span>
+    <span class="seal"><svg viewBox="0 0 24 22"><path d="M12 21C5 15.5 1 11.8 1 7a5.6 5.6 0 0 1 11-1.8A5.6 5.6 0 0 1 23 7c0 4.800-4 8.500-11 14z"/></svg></span>
+  </button>
+  <button type="button" class="btn" id="openBtn">Open My Letter</button>
+</section>
+
+<section id="letter" hidden>
+<article tabindex="-1">
+<blockquote style="--n:0">“Scarcely had I passed by them,<br>when I found the one I love.<br>I held him and would not let him go.”<cite>— Song of Solomon 3:4</cite></blockquote>
+<h2 style="--n:1">Happy New Year, honey! ♡</h2>
+<p style="--n:2">As another year begins, I want you to know how grateful I am that you are part of my life. I came across this verse, and it made me think of you. Among all the people in this world, I feel so blessed that our paths crossed and that I get to love you.</p>
+<p style="--n:3">I don’t know everything this new year will bring, but I hope it brings us more reasons to smile, more memories to treasure, and more strength to face whatever comes our way. I hope we keep choosing each other, being patient with one another, and growing together through every season.</p>
+<p style="--n:4">To you and your family, I wish a year filled with good health, peace, happiness, and God’s abundant blessings. May He protect you, guide your steps, bless your home, and hear the prayers you hold close to your hearts.</p>
+<p style="--n:5">Please take good care of yourself, honey. Even when we’re apart, I hope you always feel how much you are loved and how deeply I am cheering for you. Thank you for being someone I can look forward to in every new year.</p>
+<p class="sign" style="--n:6">Your baby girl,<br>Mutya ♡</p>
+</article>
+<button type="button" class="btn" id="more" style="margin-bottom:16px">More fireworks ♡</button>
+<button type="button" class="btn" id="replay">Close and open again</button>
+</section>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var sky=$("sky"),env=$("env"),scene=$("scene"),letter=$("letter"),openBtn=$("openBtn"),timer;
+  function add(tag,css,text){var e=document.createElement(tag);e.style.cssText=css;if(text)e.textContent=text;sky.appendChild(e)}
+  var r=Math.random,i,s;
+  for(i=0;i<80;i++){s=1+r()*2;add("i","left:"+r()*100+"%;top:"+r()*100+"%;width:"+s+"px;height:"+s+"px;animation-delay:-"+r()*3+"s")}
+  for(i=0;i<14;i++)add("b","left:"+r()*100+"%;font-size:"+(10+r()*14)+"px;animation-duration:"+(12+r()*10)+"s;animation-delay:-"+r()*20+"s","♥");
+
+  var cv=$("fx"),cx=cv.getContext("2d"),bits=[],raf,W,H;
+  var colors=["#e8577a","#f2a0ad","#a3244a","#d8a08c","#ffd9a0","#fff3d6"];
+  function stop(){cancelAnimationFrame(raf);bits=[];cx.clearRect(0,0,cv.width,cv.height)}
+  function burst(quiet){
+    stop();
+    var d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    for(var i=0;i<(quiet===true?0:200);i++){
+      var heart=i<70;
+      bits.push({h:heart,x:W/2+(r()-.5)*60,y:H*.55,vx:(r()-.5)*11,vy:-5-r()*12,
+        s:heart?9+r()*15:2+r()*4,a:r()*6,c:colors[i%colors.length],wait:r()*900});
+    }
+    var fw=["#ff5c8a","#ffc857","#e6a08c","#d42a62","#f2a0ad"];
+    for(var f=0;f<7;f++){
+      var fx0=W*(.15+r()*.7),fy=H*(.08+r()*.3),when=f*650+r()*200;
+      for(var j=0;j<44;j++){
+        var an=j/44*6.283,sp=j%2?4+r()*1.5:2+r()*2;
+        bits.push({fire:true,x:fx0,y:fy,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,life:80,c:fw[f%fw.length],wait:when});
+      }
+    }
+    var start=performance.now(),last=start;
+    (function frame(now){
+      var t=now-start,k=Math.max(0,Math.min((now-last)/16.7,3));last=now;
+      cx.clearRect(0,0,W,H);
+      cx.globalAlpha=t>6000?Math.max(0,1-(t-6000)/1500):1;
+      bits.forEach(function(b){
+        if(t<b.wait)return;
+        if(b.fire){
+          if(b.life<=0)return;
+          b.life-=k;b.vx*=Math.pow(.965,k);b.vy=b.vy*Math.pow(.965,k)+.045*k;
+          b.x+=b.vx*k;b.y+=b.vy*k;
+          cx.save();cx.globalAlpha*=Math.max(0,b.life/80);cx.strokeStyle=b.c;cx.lineWidth=2.5;cx.lineCap="round";
+          cx.beginPath();cx.moveTo(b.x,b.y);cx.lineTo(b.x-b.vx*3,b.y-b.vy*3);cx.stroke();cx.restore();
+          return;
+        }
+        b.vy+=(b.h?.3:.16)*k;b.x+=b.vx*k;b.y+=b.vy*k;b.a+=.12*k;
+        if(b.y>H-b.s&&b.vy>0){b.y=H-b.s;b.vy*=b.h?-.78:-.4;b.vx*=.96}
+        if(b.x<b.s||b.x>W-b.s){b.vx*=-1;b.x=Math.max(b.s,Math.min(W-b.s,b.x))}
+        cx.save();cx.translate(b.x,b.y);cx.fillStyle=b.c;
+        var q=b.s;cx.beginPath();
+        if(b.h){
+          cx.rotate(Math.sin(b.a)*.35);
+          cx.moveTo(0,q*.9);
+          cx.bezierCurveTo(-q*1.5,-q*.1,-q*.7,-q*1.2,0,-q*.4);
+          cx.bezierCurveTo(q*.7,-q*1.2,q*1.5,-q*.1,0,q*.9);
+        }else{
+          q*=.6+Math.abs(Math.sin(b.a*2));
+          cx.moveTo(0,-q*1.8);cx.lineTo(q*.4,-q*.4);cx.lineTo(q*1.8,0);cx.lineTo(q*.4,q*.4);
+          cx.lineTo(0,q*1.8);cx.lineTo(-q*.4,q*.4);cx.lineTo(-q*1.8,0);cx.lineTo(-q*.4,-q*.4);
+        }
+        cx.fill();cx.restore();
+      });
+      if(t<7500)raf=requestAnimationFrame(frame);else stop();
+    })(start);
+  }
+  function open(){
+    if(env.classList.contains("open"))return;
+    env.classList.add("open");
+    burst();
+    openBtn.disabled=true;
+    timer=setTimeout(function(){
+      scene.hidden=true;
+      letter.hidden=false;
+      letter.classList.add("show");
+      window.scrollTo(0,0);
+      burst();
+      letter.querySelector("article").focus({preventScroll:true});
+    },2100);
+  }
+  function reset(){
+    clearTimeout(timer);
+    stop();
+    letter.hidden=true;
+    letter.classList.remove("show");
+    env.classList.remove("open");
+    openBtn.disabled=false;
+    scene.hidden=false;
+    burst(true);
+    window.scrollTo(0,0);
+  }
+  $("more").addEventListener("click",function(){burst()});
+  burst(true);
+  setInterval(function(){if(!scene.hidden&&!env.classList.contains("open"))burst(true)},7600);
+  env.addEventListener("click",open);
+  openBtn.addEventListener("click",open);
+  $("replay").addEventListener("click",reset);
+})();
+</script>
+</body>
+</html>
